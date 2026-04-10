@@ -1,0 +1,374 @@
+/* ============================================
+   GUADALUPE 2031 - Animations
+   ============================================ */
+
+/* === Scroll Reveal Base === */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger delays */
+.delay-1 { transition-delay: 100ms; }
+.delay-2 { transition-delay: 200ms; }
+.delay-3 { transition-delay: 300ms; }
+.delay-4 { transition-delay: 400ms; }
+.delay-5 { transition-delay: 500ms; }
+.delay-6 { transition-delay: 600ms; }
+
+/* === Hero Animations === */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 20px rgba(172, 135, 87, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 40px rgba(172, 135, 87, 0.6));
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* === Particle Animation === */
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes particleDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(30px); }
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--dorado);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleFloat linear infinite;
+  opacity: 0;
+}
+
+.particle::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: inherit;
+  border-radius: 50%;
+  filter: blur(4px);
+  opacity: 0.6;
+}
+
+/* === Map Animations === */
+@keyframes dotPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes dotAppear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.map-dot {
+  animation: dotAppear 0.5s var(--ease-spring) forwards;
+}
+
+.map-dot-pulse {
+  animation: dotPulse 2s var(--ease-out) infinite;
+}
+
+/* === Counter Animation === */
+@keyframes countSlideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* === Progress Bar === */
+@keyframes progressFill {
+  from { width: 0; }
+}
+
+/* === Card Hover Effects === */
+@keyframes cardShine {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* === Wizard Step Animation === */
+@keyframes stepActive {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* === Scroll Indicator === */
+@keyframes scrollBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(8px);
+  }
+  60% {
+    transform: translateY(4px);
+  }
+}
+
+/* === Loading Skeleton === */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+/* === Navbar Animation === */
+.nav-scrolled {
+  background: rgba(26, 31, 28, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(194, 204, 197, 0.1);
+}
+
+/* === Device Frame Animations === */
+@keyframes screenGlow {
+  0%, 100% {
+    box-shadow: 0 0 30px rgba(172, 135, 87, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(172, 135, 87, 0.2);
+  }
+}
+
+/* === Carousel === */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* === Testimonial Infinite Scroll === */
+@keyframes testiScroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes testiScrollPhone {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.testi-scroll {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px 10px;
+  animation: testiScroll 30s linear infinite;
+}
+
+.testi-grid:hover {
+  animation-play-state: paused;
+}
+
+.testi-grid-phone {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 8px;
+  animation: testiScrollPhone 25s linear infinite;
+}
+
+.testi-grid-phone:hover {
+  animation-play-state: paused;
+}
+
+.testi-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.testi-card__quote {
+  font-family: var(--font-serif);
+  font-size: 8px;
+  font-style: italic;
+  color: var(--beige-claro);
+  line-height: 1.5;
+  flex: 1;
+  margin-bottom: 6px;
+}
+
+.testi-card__footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.testi-card__avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7px;
+  font-weight: 600;
+  color: white;
+  flex-shrink: 0;
+}
+
+.testi-card__name {
+  font-size: 7px;
+  color: var(--beige-claro);
+  font-weight: 500;
+}
+
+.testi-card__loc {
+  font-size: 6px;
+  color: var(--gris-verde);
+}
+
+.testi-card__badge {
+  font-size: 6px;
+  color: var(--verde-salvia);
+  margin-top: 4px;
+}
+
+/* Phone testimonial card - smaller */
+.testi-card--phone {
+  padding: 8px;
+}
+
+.testi-card--phone .testi-card__quote {
+  font-size: 7px;
+  line-height: 1.4;
+}
